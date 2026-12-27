@@ -18,7 +18,7 @@ export function setupInteractions(renderer,camera,scene,state,onState,cockpitRoo
    break;
   }
  });
- const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+ const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();canvas.style.cursor="grab";
  let baseEuler=new THREE.Euler(0,0,0,"YXZ"),yaw=0,pitch=0,drag=null,zoom=54;
  function initialize(x,y,z){
   camera.lookAt(x,y,z);baseEuler.setFromQuaternion(camera.quaternion,"YXZ");
@@ -41,7 +41,7 @@ export function setupInteractions(renderer,camera,scene,state,onState,cockpitRoo
  }
  function onPointerUp(event){
   if(!drag||event.pointerId!==drag.id)return;
-  const click=!drag.moved;drag=null;
+  const click=!drag.moved;drag=null;canvas.style.cursor="grab";
   if(!click)return;
   const rect=canvas.getBoundingClientRect();pointer.x=((event.clientX-rect.left)/rect.width)*2-1;pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
   raycaster.setFromCamera(pointer,camera);
