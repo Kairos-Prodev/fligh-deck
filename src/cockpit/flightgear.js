@@ -106,14 +106,14 @@ export async function loadFlightGear737Cockpit(scene){
  flightDeck.position.set(.43,0,.91);flightDeck.rotation.y=THREE.MathUtils.degToRad(-15);aircraftFrame.add(flightDeck);
  const pedestal=await loadModel("pedestal.ac",textureLoader);pedestal.name="737-800 center pedestal";pedestal.position.set(.115,0,-.075);aircraftFrame.add(pedestal);
  const displayCenters=[
-  {x:.404,y:-.532,z:.848,w:.245,h:.19,type:"pfd"},
+  {x:.404,y:-.532,z:.848,w:.19,h:.15,type:"pfd"},
   {x:.404,y:-.318,z:.848,w:.245,h:.19,type:"nd"},
   {x:.404,y:.002,z:.848,w:.245,h:.19,type:"engine"},
   {x:.404,y:.276,z:.848,w:.245,h:.19,type:"nd"},
   {x:.404,y:.489,z:.848,w:.245,h:.19,type:"pfd"}
  ];
  const panelPitch=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),THREE.MathUtils.degToRad(-15));
- const screenOrientation=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().set(0,0,1,0,1,0,0,0,0,1,0,0,0,0,0,1));
+ const screenOrientation=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().set(0,0,-1,0,-1,0,0,0,0,1,0,0,0,0,0,1));
  const displayAnchors=displayCenters.map(anchor=>{
   const source=new THREE.Vector3(anchor.x,anchor.y,anchor.z).applyQuaternion(panelPitch).add(new THREE.Vector3(.43,0,.91));
   return {...anchor,position:mapPoint({x:source.x,y:source.y,z:source.z}),quaternion:aircraftFrame.quaternion.clone().multiply(panelPitch).multiply(screenOrientation)};
