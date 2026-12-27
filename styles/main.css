@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--ink:#eef2f2;--muted:#909a9d;--cyan:#9ddde4;--line:rgba(223,239,239,.16)}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#090d12;color:var(--ink);font-family:Manrope,Arial,sans-serif}
+body{min-width:320px}
+#simulator{position:relative;width:100%;height:100%;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 48% 45%,#263138 0%,#11181e 46%,#080b10 100%)}
+#viewport{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.topbar{position:absolute;z-index:2;inset:0 0 auto;height:92px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,4vw,64px);pointer-events:none;background:linear-gradient(180deg,rgba(5,8,11,.76),transparent)}
+.wordmark{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;font-size:14px;font-weight:800;letter-spacing:.15em;line-height:1.1}
+.mark{display:grid;place-items:center;width:37px;height:37px;border:1px solid rgba(157,221,228,.55);color:var(--cyan);font:500 12px 'DM Mono',monospace;letter-spacing:-.08em}
+.wordmark-light{font-weight:400;color:#aeb9bb}
+.wordmark small{display:block;margin-top:5px;color:#929da0;font:8px 'DM Mono',monospace;letter-spacing:.13em}
+.top-status{display:flex;align-items:center;gap:11px;color:#c0c9ca;font:9px 'DM Mono',monospace;letter-spacing:.1em}
+.top-status b{margin-left:17px;color:#8e999b;font-weight:400}
+.status-dot{width:6px;height:6px;border-radius:50%;background:#8fdda8;box-shadow:0 0 10px #8fdda8}
+.welcome{position:absolute;z-index:2;left:clamp(28px,10vw,160px);top:50%;width:min(420px,70vw);transform:translateY(-47%);transition:opacity .5s,transform .5s;pointer-events:none;text-shadow:0 3px 25px #06090c}
+.eyebrow{color:var(--cyan);font:9px 'DM Mono',monospace;letter-spacing:.2em}
+.welcome h1{margin:17px 0 13px;font-size:clamp(49px,7.3vw,91px);font-weight:500;line-height:.92;letter-spacing:-.075em}
+.welcome h1 em{font-family:Georgia,serif;font-weight:400;color:#adc5c7;letter-spacing:-.08em}
+.welcome p{margin:20px 0 29px;color:#bec7c8;font-size:13px;line-height:1.7}
+.welcome button{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:36px;min-width:190px;padding:14px 16px;background:#bddde0;border:0;color:#101719;font:700 9px 'DM Mono',monospace;letter-spacing:.1em;cursor:pointer;transition:background .2s,transform .2s}
+.welcome button:hover{background:#e1f3f4;transform:translateY(-2px)}
+.welcome button span{font-size:15px}
+.hint{margin-top:19px;color:#9ca7a9;font:8px 'DM Mono',monospace;letter-spacing:.1em}
+.hint span{padding:0 7px;color:var(--cyan)}
+.welcome.is-hidden{opacity:0;transform:translate(-12px,-47%);pointer-events:none}
+.bottom-hint{position:absolute;z-index:2;left:50%;bottom:26px;transform:translateX(-50%);white-space:nowrap;color:#aab4b5;font:8px 'DM Mono',monospace;letter-spacing:.13em;text-shadow:0 2px 8px #000;pointer-events:none}
+.mouse-icon{color:var(--cyan);font-size:13px;vertical-align:-1px;margin-right:7px}
+.divider{padding:0 9px;color:#5e696c}
+.instrument-readout{position:absolute;right:clamp(20px,4vw,60px);top:50%;transform:translateY(-50%);display:grid;gap:11px;width:115px;opacity:.87;pointer-events:none}
+.instrument-readout div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 0 7px;color:#acb5b7;font:8px 'DM Mono',monospace;letter-spacing:.1em}
+.instrument-readout b{color:#e3e9e8;font-weight:400}
+.instrument-readout .readout-on{color:#9ce1b1}
+.loading{position:absolute;z-index:5;inset:0;display:grid;place-content:center;justify-items:center;gap:15px;background:#090d12;color:#aebcbe;font:9px 'DM Mono',monospace;letter-spacing:.16em;transition:opacity .55s,visibility .55s}
+.loading.is-hidden{opacity:0;visibility:hidden}
+.loader{width:22px;height:22px;border:1px solid #334246;border-top-color:#9ddde4;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){.topbar{height:72px}.top-status{font-size:7px;gap:7px}.top-status b{margin-left:4px}.welcome{left:8vw;top:46%;width:75vw}.welcome p{max-width:270px}.instrument-readout{top:auto;bottom:65px;right:18px;width:100px;gap:7px}.instrument-readout div{font-size:7px}.bottom-hint{left:18px;right:18px;bottom:18px;transform:none;font-size:7px;text-align:center}.divider{padding:0 4px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
