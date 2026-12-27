@@ -40,6 +40,6 @@ function canvasTexture(kind,state){
 }
 export function createDisplays(scene,anchors,state){
  const screens=[];
- for(const a of anchors){const kind=a.type==="pfd"?"PFD":a.type==="engine"?"ENGINE":"ND";const screen=canvasTexture(kind,state);const mesh=new THREE.Mesh(new THREE.PlaneGeometry(a.w,a.h),new THREE.MeshBasicMaterial({map:screen.texture,toneMapped:false}));mesh.position.set(a.x,a.y,a.z);scene.add(mesh);screens.push(screen)}
+ for(const a of anchors){const kind=a.type==="pfd"?"PFD":a.type==="engine"?"ENGINE":"ND";const screen=canvasTexture(kind,state);const mesh=new THREE.Mesh(new THREE.PlaneGeometry(a.w,a.h),new THREE.MeshBasicMaterial({map:screen.texture,toneMapped:false}));if(a.position){mesh.position.copy(a.position).add(new THREE.Vector3(0,0,.004));mesh.quaternion.copy(a.quaternion)}else mesh.position.set(a.x,a.y,a.z);scene.add(mesh);screens.push(screen)}
  return {update(time){for(const s of screens)s.paint(time)}};
 }
