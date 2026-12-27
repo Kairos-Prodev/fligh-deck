@@ -1,28 +1,28 @@
-# FLIGHT DECK
+# FLIGHT DECK — Boeing 737-800 NG
 
-Cockpit 3D interativo para navegador, construído com Three.js e JavaScript ES Modules. A experiência abre no assento do comandante e apresenta uma cabine comercial estilizada com painel principal, console, manetes, assentos, overhead e displays instrumentais em tempo real.
+Cockpit tridimensional para navegador baseado no Boeing 737-800 NG do FlightGear. A cena usa malhas e texturas reais de cockpit com displays CanvasTexture, iluminação em tempo real, sombras suaves e pós-processamento Three.js.
 
-## Executar
+## Abrir o projeto
 
-O projeto é estático. Para desenvolvimento local, sirva a raiz com qualquer servidor HTTP estático (por exemplo, a extensão Live Server do VS Code) e abra `index.html`. Os módulos importam Three.js 0.170 do jsDelivr por import map. Não é necessário bundler.
-
-Para GitHub Pages, publique a raiz da branch escolhida nas configurações **Settings → Pages**.
+Sirva a raiz por HTTP local (por exemplo, Live Server no VS Code) ou publique a branch `main` pela opção **Settings → Pages** do GitHub. Three.js 0.170 e os módulos de renderização são carregados pelo jsDelivr; o cockpit e suas texturas ficam no próprio repositório em `assets/models/b737/`.
 
 ## Controles
 
-- Arraste o mouse para olhar pelo cockpit.
-- Use a roda para aproximar ou afastar, dentro de limites seguros.
-- Clique em **ENTER COCKPIT** para remover a tela de entrada.
-- Clique nos comandos do console central para alternar energia, motores, flaps e trem de pouso. Os displays e indicadores acompanham o estado central da aeronave.
+- Arraste o mouse para olhar ao redor a partir do assento do comandante. A posição da câmera permanece fixa dentro dos limites do cockpit.
+- Use a roda do mouse para ajustar o campo de visão.
+- Clique nos comandos físicos de motor, flaps e trem de pouso para alternar os estados demonstrativos. As leituras e os displays são atualizados pelo estado central em `src/main.js`.
 
-## Organização
+## Estrutura
 
-- `src/main.js`: inicialização, cena, iluminação e ciclo de renderização.
-- `src/cockpit/structure.js`: geometria e materiais do cockpit.
-- `src/instruments/displays.js`: telas CanvasTexture atualizadas a partir do estado da aeronave.
-- `src/controls/interactions.js`: controles de câmera e comandos clicáveis.
-- `styles/main.css`: interface responsiva.
+- `src/main.js`: cena, iluminação, pós-processamento e ciclo de renderização.
+- `src/cockpit/flightgear.js`: leitor AC3D e montagem do modelo 737.
+- `src/cockpit/structure.js`: ponto de entrada da estrutura física.
+- `src/instruments/displays.js`: instrumentos dinâmicos.
+- `src/controls/interactions.js`: olhar com mouse e comandos interativos.
+- `assets/models/b737/`: modelo e texturas FlightGear; ver `ASSET-CREDITS.md`.
 
-## Escopo
+## Escopo e licença
 
-Esta primeira etapa entrega o ambiente visual e controles de estado demonstrativos. Não há dinâmica de voo, navegação real, sistemas elétricos ou lógica de motor simulada. A cena precisa de conexão à internet para carregar o módulo Three.js e as fontes hospedadas externamente.
+O ambiente visual e os controles de cockpit estão implementados. A indicação dos motores, flaps e trem ainda é estado de demonstração, sem simulação física ou sistemas aeronáuticos completos.
+
+O cockpit derivado do FlightGear e a distribuição combinada deste projeto seguem a GNU GPL versão 2. A licença está em `COPYING`. As fontes originais e créditos estão em `ASSET-CREDITS.md`.
