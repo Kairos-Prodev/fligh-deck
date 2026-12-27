@@ -40,7 +40,7 @@ export function buildCockpit(scene){
  // Instrument screen placements left/right and center engine display.
  const screens=[[-1.55,-.4,.184,.31,"pfd"],[-.62,-.4,.184,.31,"nd"],[.56,-.4,.16,.28,"engine"],[1.55,-.4,.184,.31,"pfd"]];
  const displayAnchors=[];
- for(const [x,y,w,h,type] of screens){roundedPanel(root,w+.11,h+.11,.055,x,y,-.485,trim,.025);displayAnchors.push({x,y:y+.005,z:-.422,w,h,type})}
+ for(const [x,y,w,h,type] of screens){roundedPanel(root,w+.11,h+.11,.055,x,y,-.29,trim,.025);displayAnchors.push({x,y:y+.005,z:-.205,w,h,type})}
  // Mode control panel, rotary selector knobs and annunciator row.
  box(root,1.52,.16,.25,0,-.03,-.46,trim);
  for(let i=0;i<7;i++){const x=-.62+i*.205;const knob=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.065,12),edge);knob.rotation.x=Math.PI/2;knob.position.set(x,.04,-.31);root.add(knob);box(root,.055,.008,.012,x,.09,-.306,mat("#d3ac6a",.4))}
