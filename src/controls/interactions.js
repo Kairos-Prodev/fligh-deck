@@ -1,22 +1,43 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-export function setupInteractions(renderer,camera,scene,state,onState){
- const orbit=new OrbitControls(camera,renderer.domElement);orbit.target.set(0,-.18,-.62);orbit.enableDamping=true;orbit.dampingFactor=.065;orbit.minDistance=1.45;orbit.maxDistance=4.25;orbit.minPolarAngle=.58;orbit.maxPolarAngle=1.86;orbit.minAzimuthAngle=-1.08;orbit.maxAzimuthAngle=1.08;orbit.zoomSpeed=.62;orbit.rotateSpeed=.42;orbit.update();
+const CONTROL_NAMES={
+ engine1:new Set(["cutoffNo1","cutoffNo1.001","engNo1start"]),
+ engine2:new Set(["cutoffNo2","cutoffNo2.001","engNo2start"]),
+ gear:new Set(["lghandle","LGDN","LGND","NGDN","NGND"]),
+ flaps:new Set(["handle","flaparm","FlapNeedle","flapsex.002","le-flapsT.002"])
+};
+
+export function setupInteractions(renderer,camera,scene,state,onState,cockpitRoot){
+ const orbit=new OrbitControls(camera,renderer.domElement);
+ orbit.target.set(-.51,1.03,-.48);orbit.enableDamping=true;orbit.dampingFactor=.075;
+ orbit.minDistance=.42;orbit.maxDistance=2.4;orbit.minPolarAngle=.72;orbit.maxPolarAngle=2.18;
+ orbit.minAzimuthAngle=-1.15;orbit.maxAzimuthAngle=1.15;orbit.zoomSpeed=.5;orbit.rotateSpeed=.42;orbit.update();
  const targets=[];
- const add=(key,label,x,y,z,r=.1)=>{
-  const hit=new THREE.Mesh(new THREE.SphereGeometry(r,8,6),new THREE.MeshBasicMaterial({visible:false}));hit.position.set(x,y,z);hit.userData={key,label};scene.add(hit);targets.push(hit)
- };
- add("electrical","Electrical master",-.43,-.705,.80,.1);add("engine1","Engine 1 start",-.22,-.705,.80,.1);add("engine2","Engine 2 start",0,-.705,.80,.1);
- add("flaps","Flaps lever",.53,-.55,.27,.12);add("gear","Landing gear",-.48,-.69,.43,.1);
- const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+ const switches={engine1:[],engine2:[],gear:[],flaps:[]};
+ cockpitRoot.traverse(object=>{
+  if(!object.isMesh)return;
+  for(const [key,names] of Object.entries(CONTROL_NAMES))if(names.has(object.name)){
+   object.userData.controlKey=key;targets.push(object);
+   const parent=object.parent;switches[key].push({object:parent,base:parent.quaternion.clone(),position:parent.position.clone()});
+   break;
+  }
+ });
+ const raycaster=new THREE.Raycaster();const pointer=new THREE.Vector2();
  renderer.domElement.addEventListener("pointerdown",event=>{
-  const rect=renderer.domElement.getBoundingClientRect();pointer.x=((event.clientX-rect.left)/rect.width)*2-1;pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);
-  const hit=raycaster.intersectObjects(targets,false)[0];if(!hit)return;const key=hit.object.userData.key;
-  if(key==="electrical"){state.electrical=!state.electrical;if(!state.electrical){state.engine1=false;state.engine2=false}}
-  else if(!state.electrical)return;
-  else if(key==="engine1")state.engine1=!state.engine1;else if(key==="engine2")state.engine2=!state.engine2;else if(key==="gear")state.gear=state.gear==="DOWN"?"UP":"DOWN";else if(key==="flaps")state.flaps=(state.flaps+1)%4;
+  if(event.button!==0)return;
+  const rect=renderer.domElement.getBoundingClientRect();
+  pointer.x=((event.clientX-rect.left)/rect.width)*2-1;pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
+  raycaster.setFromCamera(pointer,camera);
+  const hit=raycaster.intersectObjects(targets,false).find(item=>item.object.userData.controlKey);
+  if(!hit)return;
+  const key=hit.object.userData.controlKey;
+  if(key==="engine1"){state.engine1=!state.engine1;setLever(switches.engine1,state.engine1?.42:0)}
+  else if(key==="engine2"){state.engine2=!state.engine2;setLever(switches.engine2,state.engine2?.42:0)}
+  else if(key==="gear"){state.gear=state.gear==="DOWN"?"UP":"DOWN";setLever(switches.gear,state.gear==="UP"?.32:0)}
+  else if(key==="flaps"){state.flaps=(state.flaps+1)%4;setLever(switches.flaps,state.flaps*.17)}
   onState(state);
  });
+ function setLever(items,angle){for(const item of items){item.object.quaternion.copy(item.base).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),angle))}}
  return orbit;
 }
