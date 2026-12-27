@@ -93,27 +93,27 @@ async function loadModel(filename,textureLoader){
 }
 
 function mapPoint(source){
- return new THREE.Vector3(source.y,source.z,-source.x);
+ return new THREE.Vector3(source.y,source.z,source.x);
 }
 
 export async function loadFlightGear737Cockpit(scene){
  const textureLoader=new THREE.TextureLoader();textureLoader.setCrossOrigin("anonymous");
  const aircraftFrame=new THREE.Group();aircraftFrame.name="Boeing 737-800 FlightGear cockpit";
- aircraftFrame.quaternion.setFromRotationMatrix(new THREE.Matrix4().set(0,1,0,0,0,0,1,0,-1,0,0,0,0,0,0,1));
+ aircraftFrame.quaternion.setFromRotationMatrix(new THREE.Matrix4().set(0,1,0,0,0,0,1,0,1,0,0,0,0,0,0,1));
  scene.add(aircraftFrame);
  const shell=await loadModel("cockpit.ac",textureLoader);shell.name="737-800 cockpit shell";aircraftFrame.add(shell);
  const flightDeck=await loadModel("flightdesk.ac",textureLoader);flightDeck.name="737-800 main instrument panel";
  flightDeck.position.set(.43,0,.91);flightDeck.rotation.y=THREE.MathUtils.degToRad(-15);aircraftFrame.add(flightDeck);
  const pedestal=await loadModel("pedestal.ac",textureLoader);pedestal.name="737-800 center pedestal";pedestal.position.set(.115,0,-.075);aircraftFrame.add(pedestal);
  const displayCenters=[
-  {x:.404,y:-.532,z:.848,w:.19,h:.15,type:"pfd"},
-  {x:.404,y:-.318,z:.848,w:.19,h:.15,type:"nd"},
-  {x:.404,y:.002,z:.848,w:.19,h:.15,type:"engine"},
-  {x:.404,y:.276,z:.848,w:.19,h:.15,type:"nd"},
-  {x:.404,y:.489,z:.848,w:.19,h:.15,type:"pfd"}
+  {x:-.026,y:-.532,z:-.062,w:.19,h:.15,type:"pfd"},
+  {x:-.026,y:-.318,z:-.062,w:.19,h:.15,type:"nd"},
+  {x:-.026,y:.002,z:-.062,w:.19,h:.15,type:"engine"},
+  {x:-.026,y:.276,z:-.062,w:.19,h:.15,type:"nd"},
+  {x:-.026,y:.489,z:-.062,w:.19,h:.15,type:"pfd"}
  ];
  const panelPitch=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),THREE.MathUtils.degToRad(-15));
- const screenOrientation=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().set(0,0,-1,0,-1,0,0,0,0,1,0,0,0,0,0,1));
+ const screenOrientation=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().set(0,0,1,0,1,0,0,0,0,1,0,0,0,0,0,1));
  const displayAnchors=displayCenters.map(anchor=>{
   const source=new THREE.Vector3(anchor.x,anchor.y,anchor.z).applyQuaternion(panelPitch).add(new THREE.Vector3(.43,0,.91));
   return {...anchor,position:mapPoint({x:source.x,y:source.y,z:source.z}),quaternion:aircraftFrame.quaternion.clone().multiply(panelPitch).multiply(screenOrientation)};
