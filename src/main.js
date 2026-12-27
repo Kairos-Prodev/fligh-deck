@@ -35,7 +35,7 @@ async function start(){
  const skyUniforms=sky.material.uniforms;skyUniforms.turbidity.value=7.5;skyUniforms.rayleigh.value=2.1;skyUniforms.mieCoefficient.value=.004;skyUniforms.mieDirectionalG.value=.82;
  const sun=new THREE.Vector3().setFromSphericalCoords(1,THREE.MathUtils.degToRad(52),THREE.MathUtils.degToRad(218));skyUniforms.sunPosition.value.copy(sun);
  const camera=new THREE.PerspectiveCamera(54,window.innerWidth/window.innerHeight,.06,300);
- camera.position.set(-.51,1.28,.8);
+ camera.position.set(-.51,1.28,1.25);
  scene.add(new THREE.HemisphereLight("#d6e8ee","#292724",1.55));
  const key=new THREE.DirectionalLight("#fff0d7",2.4);key.position.set(-4,6,3);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-8;key.shadow.camera.right=8;key.shadow.camera.top=8;key.shadow.camera.bottom=-8;key.shadow.bias=-.0002;scene.add(key);
  const windowFill=new THREE.DirectionalLight("#93c4d7",1.4);windowFill.position.set(2,2,-5);scene.add(windowFill);
@@ -45,7 +45,7 @@ async function start(){
  const cockpit=await buildCockpit(scene);
  const displays=createDisplays(scene,cockpit.displayAnchors,state);
  const cameraLook=setupInteractions(renderer,camera,scene,state,paintState,cockpit.root);
- cameraLook.initialize(-.51,1.03,-.48);
+ cameraLook.initialize(-.51,1.03,.404);
  const composer=new EffectComposer(renderer);composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(window.innerWidth,window.innerHeight);
  composer.addPass(new RenderPass(scene,camera));
  const ssao=new SSAOPass(scene,camera,window.innerWidth,window.innerHeight);ssao.kernelRadius=9;ssao.minDistance=.004;ssao.maxDistance=.18;composer.addPass(ssao);
