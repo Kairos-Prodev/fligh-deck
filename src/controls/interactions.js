@@ -48,9 +48,9 @@ export function setupInteractions(renderer,camera,scene,state,onState,cockpitRoo
   const hit=raycaster.intersectObjects(targets,false).find(item=>item.object.userData.controlKey);
   if(!hit)return;
   const key=hit.object.userData.controlKey;
-  if(key==="engine1"){state.engine1=!state.engine1;setLever(switches.engine1,state.engine1?-.44:0)}
-  else if(key==="engine2"){state.engine2=!state.engine2;setLever(switches.engine2,state.engine2?-.44:0)}
-  else if(key==="gear"){state.gear=state.gear==="DOWN"?"UP":"DOWN";setLever(switches.gear,state.gear==="UP"?.36:0)}
+  if(key==="engine1"){state.engine1=!state.engine1;setLever(switches.engine1,state.engine1 ? -0.44 : 0)}
+  else if(key==="engine2"){state.engine2=!state.engine2;setLever(switches.engine2,state.engine2 ? -0.44 : 0)}
+  else if(key==="gear"){state.gear=state.gear==="DOWN"?"UP":"DOWN";setLever(switches.gear,state.gear==="UP" ? 0.36 : 0)}
   else if(key==="flaps"){state.flaps=(state.flaps+1)%FLAP_ANGLES.length;setLever(switches.flaps,THREE.MathUtils.degToRad(FLAP_ANGLES[state.flaps]))}
   onState(state);
  }
