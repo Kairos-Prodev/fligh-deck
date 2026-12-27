@@ -14,16 +14,10 @@
   <main id="simulator" aria-label="Simulador de cockpit FLIGHT DECK">
     <canvas id="viewport" aria-label="Cockpit tridimensional. Arraste para olhar ao redor e use a roda para aproximar."></canvas>
     <header class="topbar">
-      <a class="wordmark" href="./" aria-label="Flight Deck início"><span class="mark">FD</span><span>FLIGHT<span class="wordmark-light">DECK</span><small>COCKPIT ENVIRONMENT · BUILD 01</small></span></a>
-      <div class="top-status"><i class="status-dot"></i><span>SIMULATION READY</span><b id="fps">-- FPS</b></div>
+      <a class="wordmark" href="./" aria-label="Flight Deck início"><span class="mark">FD</span><span>FLIGHT<span class="wordmark-light">DECK</span><small>BOEING 737-800 NG · FLIGHT DECK</small></span></a>
+      <div class="top-status"><i class="status-dot"></i><span>737-800 · READY</span><b id="fps">-- FPS</b></div>
     </header>
-    <section class="welcome" id="welcome">
-      <div class="eyebrow">COMMERCIAL FLIGHT DECK</div>
-      <h1>Welcome<br><em>aboard.</em></h1>
-      <p>Explore a modern flight deck from the captain’s seat.</p>
-      <button id="enter" type="button">ENTER COCKPIT <span>↗</span></button>
-      <div class="hint">DRAG TO LOOK AROUND <span>·</span> SCROLL TO ZOOM</div>
-    </section>
+on>
     <aside class="instrument-readout" aria-live="polite">
       <div><span>ELEC</span><b id="elec-state" class="readout-on">ON</b></div>
       <div><span>ENG 1</span><b id="eng1-state">OFF</b></div>
@@ -32,7 +26,7 @@
       <div><span>GEAR</span><b id="gear-state">DOWN</b></div>
     </aside>
     <footer class="bottom-hint"><span class="mouse-icon">◉</span> DRAG TO LOOK <span class="divider">/</span> SCROLL TO ZOOM <span class="divider">/</span> CLICK SWITCHES TO INTERACT</footer>
-    <div class="loading" id="loading"><span class="loader"></span><span>PREPARING FLIGHT DECK</span></div>
+    <div class="loading" id="loading"><span class="loader"></span><span>LOADING 737-800 COCKPIT</span></div>
   </main>
   <script type="module" src="./src/main.js"></script>
 </body>
