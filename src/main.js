@@ -12,7 +12,7 @@ import { setupInteractions } from "./controls/interactions.js";
 const canvas=document.querySelector("#viewport");
 const loading=document.querySelector("#loading");
 const state={electrical:true,engine1:false,engine2:false,gear:"DOWN",flaps:0};
-const flapLabels=["UP","1","2","5"];
+const flapLabels=["UP","1","2","5","10","15","25","30","40"];
 function paintState(){
  document.querySelector("#elec-state").textContent=state.electrical?"ON":"OFF";
  document.querySelector("#elec-state").classList.toggle("readout-on",state.electrical);
